@@ -9,6 +9,9 @@ return {
 		highlight_on_jump = 0,
 		filter_kind = false,
 		nerd_font = true,
+		layout = {
+			default_direction = "prefer_left",
+		},
 	},
 	init = function()
 		vim.keymap.set("n", "<tab>", "<cmd>AerialToggle!<CR>")
