@@ -78,6 +78,38 @@ for mode, color in pairs(MiniStatuslineColors.mode_bg_colors) do
     set_hl(0, "MiniStatuslineMode" .. mode, { fg = MiniStatuslineColors.fg_mode, bg = color })
 end
 
+------------------------
+-- current line color --
+------------------------
+
+-- some of this code is shamelessly stolen from https://github.com/mawkler/modicator.nvim
+local function update_mode()
+    local mode = vim.api.nvim_get_mode().mode
+    local mode_names = {
+        ["n"] = "Normal",
+        ["i"] = "Insert",
+        ["v"] = "Visual",
+        ["V"] = "Visual",
+        [""] = "Visual",
+        ["R"] = "Replace",
+        ["c"] = "Command",
+        ["t"] = "Terminal",
+    }
+    mode = "MiniStatuslineMode" .. (mode_names[mode] or "Other")
+    local fg_color = get_hl(0, { name = mode }).bg
+    local bg_color = get_hl(0, { name = "LineNr" }).bg
+    set_hl(0, "CursorLineNr", { fg = fg_color, bg = bg_color, bold = true })
+end
+local col_color_ag = vim.api.nvim_create_augroup("col_color", {})
+vim.api.nvim_create_autocmd("VimEnter", {
+    callback = update_mode,
+    group = col_color_ag,
+})
+vim.api.nvim_create_autocmd("ModeChanged", {
+    callback = update_mode,
+    group = col_color_ag,
+})
+
 -----------------------------
 -- mini.indentscope colors --
 -----------------------------
