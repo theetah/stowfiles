@@ -40,7 +40,7 @@ end
 
 local function percent_to_icon(p, s)
 	local step = math.floor(p / 10)
-	if s == "Discharging" then
+	if s == "Discharging" or s == "Not charging" then
 		return string.sub("󰂃󰁺󰁻󰁼󰁽󰁾󰁿󰂀󰂁󰂂󰁹", 1 + step * 4, 4 + step * 4)
 	elseif s == "Charging" then
 		return string.sub("󰢟󰢜󰂆󰂇󰂈󰢝󰂉󰢞󰂊󰂋󰂅", 1 + step * 4, 4 + step * 4)
