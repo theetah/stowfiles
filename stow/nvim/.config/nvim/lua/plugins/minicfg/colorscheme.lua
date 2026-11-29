@@ -94,8 +94,8 @@ local function update_mode()
         [""] = "Visual",
         ["R"] = "Replace",
         ["c"] = "Command",
-        ["no"] = "OperatorPending",
-        ["nov"] = "OperatorPending",
+        ["no"] = "O-Pending",
+        ["nov"] = "O-Pending",
         ["t"] = "Terminal",
     }
     mode = "MiniStatuslineMode" .. (mode_names[mode] or "Other")
