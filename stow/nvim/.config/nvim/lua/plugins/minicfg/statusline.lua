@@ -46,13 +46,46 @@ local function section_lsp(args)
     return ""
 end
 
+local function section_mode(args)
+    local mode, mode_hl = MiniStatusline.section_mode(args)
+    local vim_mode = vim.api.nvim_get_mode().mode
+    if vim_mode == "no" or vim_mode == "nov" then
+        mode = MiniStatusline.is_truncated(args.trunc_width) and "O" or "O-Pending"
+        mode_hl = "MiniStatuslineModeO-Pending"
+    end
+    return mode, mode_hl
+end
+
+local function get_mode_hl_name()
+    local CTRL_S = vim.api.nvim_replace_termcodes("<C-S>", true, true, true)
+    local CTRL_V = vim.api.nvim_replace_termcodes("<C-V>", true, true, true)
+    local tab = {
+        ["n"] = "Normal",
+        ["no"] = "O-Pending",
+        ["nov"] = "O-Pending",
+        ["i"] = "Insert",
+        ["c"] = "Command",
+        ["R"] = "Replace",
+        ["v"] = "Visual",
+        ["V"] = "Visual",
+        [CTRL_V] = "Visual",
+        [CTRL_S] = "Visual",
+        ["s"] = "Visual",
+        ["S"] = "Visual",
+        ["r"] = "Terminal",
+        ["!"] = "Terminal",
+        ["t"] = "Terminal",
+    }
+    return tab[vim.api.nvim_get_mode().mode] or "Normal"
+end
+
 statusline.setup({
     content = {
         active = function()
-            local mode, mode_hl = MiniStatusline.section_mode({ trunc_width = 140 })
+            local mode, mode_hl = section_mode({ trunc_width = 140 })
             -- set some hl groups here. indecisive if i should move them to colorscheme, but this seems more straightforward
-            vim.api.nvim_set_hl(0, "MiniStatuslineModeSeparator" .. mode, {
-                fg = vim.api.nvim_get_hl(0, { name = "MiniStatuslineMode" .. mode }).bg,
+            vim.api.nvim_set_hl(0, "MiniStatuslineModeSeparator" .. get_mode_hl_name(), {
+                fg = vim.api.nvim_get_hl(0, { name = "MiniStatuslineMode" .. get_mode_hl_name() }).bg,
                 bg = vim.api.nvim_get_hl(0, { name = "MiniStatuslineFileinfo" }).bg,
             })
             vim.api.nvim_set_hl(0, "MiniStatuslineSearchCount", {
