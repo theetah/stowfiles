@@ -1,4 +1,5 @@
 format = """
+${env_var.CONTAINER_ID}\
 $sudo\
 $directory\
 $character\
@@ -103,6 +104,12 @@ fish_indicator = ' '
 zsh_indicator = ''
 unknown_indicator = '?'
 disabled = true
+
+[env_var.CONTAINER_ID]
+variable = 'CONTAINER_ID'
+default = ''
+style = 'fg:cyan'
+format = '[(\[$env_value\] )]($style)'
 
 # toml will not calm down unless this part is put last
 [character]
