@@ -1,0 +1,30 @@
+/* :root { */
+/* 	--tab-border-radius: 0px !important; */
+/* } */
+
+.tabbrowser-tab .tab-background {
+	border-top-right-radius: 8px !important;
+	border-top-left-radius: 8px !important;
+	border-bottom-right-radius: 8px !important;
+	border-bottom-left-radius: 8px !important;
+
+	margin-top: 1.15em !important;
+	margin-bottom: -1em !important;
+}
+
+.tab-content {
+	margin-top: 1.15em !important;
+}
+
+#TabsToolbar {
+	padding-left: 0.25em !important;
+	max-height: 3em !important;
+}
+
+#nav-bar {
+	border-top: none !important;
+}
+
+#tabs-newtab-button {
+	margin-top: 1.25em !important;
+}
