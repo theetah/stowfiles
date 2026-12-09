@@ -1,6 +1,7 @@
-/* :root { */
-/* 	--tab-border-radius: 0px !important; */
-/* } */
+:root {
+	/* --tab-border-radius: 0px !important; */
+	--userChrome-color-highlight: rgb(60, 150, 100);
+}
 
 .tabbrowser-tab .tab-background {
 	border-top-right-radius: 8px !important;
@@ -10,6 +11,10 @@
 
 	/* margin-top: 1.15em !important; */
 	/* margin-bottom: -0.5em !important; */
+}
+
+.tabbrowser-tab .tab-background[selected] {
+	border: 1px solid var(--userChrome-color-highlight) !important;
 }
 
 /* .tab-content { */
