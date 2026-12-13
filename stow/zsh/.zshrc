@@ -2,6 +2,7 @@
 HISTFILE=~/.histfile
 HISTSIZE=1000
 SAVEHIST=1000
+ZLE_RPROMPT_INDENT=0 # prevent extra space on right prompt
 setopt autocd extendedglob nomatch notify
 unsetopt beep
 bindkey -e
