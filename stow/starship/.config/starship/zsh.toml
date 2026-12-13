@@ -54,7 +54,7 @@ fish_style_pwd_dir_length = 3
 ### RIGHT PROMPT
 
 [cmd_duration]
-style = 'fg:overlay_fg1'
+style = 'fg:light_grey_1'
 format = '[$duration]($style)'
 # min_time = 0
 # show_milliseconds = true
@@ -67,7 +67,7 @@ format = '[ $symbol $number]($style)'
 
 [git_branch]
 symbol = '@'
-style = 'fg:prompt_fg'
+style = 'fg:prompt_text'
 format = '[ $symbol$branch]($style)'
 disabled = true
 
@@ -88,7 +88,7 @@ disabled = true
 
 [fill]
 symbol = '▁'
-style = 'fg:overlay_bg1'
+style = 'fg:dark_background'
 
 [status]
 style = 'red'
